@@ -1,0 +1,799 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision - 12;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0104ED68 .scope module, "AND4" "AND4" 2 28;
+ .timescale -9 -12;
+v0104C318_0 .net "A", 0 0, C4<z>; 0 drivers
+v0104C370_0 .net "B", 0 0, C4<z>; 0 drivers
+v01085E28_0 .net "C", 0 0, C4<z>; 0 drivers
+v01085F88_0 .net "D", 0 0, C4<z>; 0 drivers
+v010860E8_0 .net "Y", 0 0, L_0108D338; 1 drivers
+v01086038_0 .net "w1", 0 0, L_01088D40; 1 drivers
+v01085FE0_0 .net "w2", 0 0, L_010865A0; 1 drivers
+S_0104E708 .scope module, "g0" "AND" 2 30, 2 12, S_0104ED68;
+ .timescale -9 -12;
+L_01088D40/d .functor AND 1, C4<z>, C4<z>, C4<1>, C4<1>;
+L_01088D40 .delay (3000,3000,3000) L_01088D40/d;
+v0104C108_0 .alias "A", 0 0, v0104C318_0;
+v0104C000_0 .alias "B", 0 0, v0104C370_0;
+v0104C160_0 .alias "Y", 0 0, v01086038_0;
+S_0104E8A0 .scope module, "g1" "AND" 2 31, 2 12, S_0104ED68;
+ .timescale -9 -12;
+L_010865A0/d .functor AND 1, C4<z>, C4<z>, C4<1>, C4<1>;
+L_010865A0 .delay (3000,3000,3000) L_010865A0/d;
+v0104BFA8_0 .alias "A", 0 0, v01085E28_0;
+v0104C1B8_0 .alias "B", 0 0, v01085F88_0;
+v0104C0B0_0 .alias "Y", 0 0, v01085FE0_0;
+S_0104EF88 .scope module, "g2" "AND" 2 32, 2 12, S_0104ED68;
+ .timescale -9 -12;
+L_0108D338/d .functor AND 1, L_01088D40, L_010865A0, C4<1>, C4<1>;
+L_0108D338 .delay (3000,3000,3000) L_0108D338/d;
+v0104C058_0 .alias "A", 0 0, v01086038_0;
+v0104BF50_0 .alias "B", 0 0, v01085FE0_0;
+v0104C268_0 .alias "Y", 0 0, v010860E8_0;
+S_0104F670 .scope module, "NAND" "NAND" 2 8;
+ .timescale -9 -12;
+L_0108D108/d .functor NAND 1, C4<z>, C4<z>, C4<1>, C4<1>;
+L_0108D108 .delay (2000,2000,2000) L_0108D108/d;
+v01086090_0 .net "A", 0 0, C4<z>; 0 drivers
+v01086198_0 .net "B", 0 0, C4<z>; 0 drivers
+v01086140_0 .net "Y", 0 0, L_0108D108; 1 drivers
+S_0104EDF0 .scope module, "NOR" "NOR" 2 16;
+ .timescale -9 -12;
+L_0108D3A8/d .functor NOR 1, C4<z>, C4<z>, C4<0>, C4<0>;
+L_0108D3A8 .delay (2000,2000,2000) L_0108D3A8/d;
+v01085E80_0 .net "A", 0 0, C4<z>; 0 drivers
+v01085D20_0 .net "B", 0 0, C4<z>; 0 drivers
+v01085D78_0 .net "Y", 0 0, L_0108D3A8; 1 drivers
+S_0104E818 .scope module, "NOT" "NOT" 2 4;
+ .timescale -9 -12;
+L_0108D3E0/d .functor NOT 1, C4<z>, C4<0>, C4<0>, C4<0>;
+L_0108D3E0 .delay (1000,1000,1000) L_0108D3E0/d;
+v01085DD0_0 .net "A", 0 0, C4<z>; 0 drivers
+v01085ED8_0 .net "Y", 0 0, L_0108D3E0; 1 drivers
+S_0104E9B0 .scope module, "lab1_main" "lab1_main" 3 5;
+ .timescale -9 -12;
+v0108A798_0 .var "a", 2 0;
+v01089FB0_0 .var "b", 2 0;
+v0108A008_0 .var "c0", 0 0;
+v0108A7F0_0 .net "c3", 0 0, L_0108CDD8; 1 drivers
+v0108A848_0 .net "c3_gl", 0 0, L_01091680; 1 drivers
+v0108A060_0 .var/i "delay", 31 0;
+v0108A218_0 .var/i "i", 31 0;
+v0108A270_0 .var/i "j", 31 0;
+v01089E50_0 .var/i "max_delay", 31 0;
+v0108A0B8_0 .net "s", 2 0, L_0108CC20; 1 drivers
+RS_0105441C .resolv tri, L_0108FCB8, L_0108FAA8, L_0108FC60, C4<zzz>;
+v01089EA8_0 .net8 "s_gl", 2 0, RS_0105441C; 3 drivers
+v0108A110_0 .var/i "time0", 31 0;
+v0108A2C8_0 .var/i "time1", 31 0;
+v01089F00_0 .var/i "time_max", 31 0;
+E_01048B48 .event edge, v01089A50_0, v010854E0_0;
+S_01046450 .scope module, "adder" "adder_rtl" 3 10, 4 21, S_0104E9B0;
+ .timescale -9 -12;
+v0108A8F8_0 .net "A", 2 0, v0108A798_0; 1 drivers
+v0108A378_0 .net "B", 2 0, v01089FB0_0; 1 drivers
+v0108A1C0_0 .net "C0", 0 0, v0108A008_0; 1 drivers
+v0108A588_0 .alias "C3", 0 0, v0108A7F0_0;
+v0108A5E0_0 .alias "S", 2 0, v0108A0B8_0;
+v0108A690_0 .net *"_s10", 0 0, C4<0>; 1 drivers
+v01089F58_0 .net *"_s11", 3 0, L_0108CD28; 1 drivers
+v0108A4D8_0 .net *"_s13", 3 0, L_0108CD80; 1 drivers
+v0108A638_0 .net *"_s16", 2 0, C4<000>; 1 drivers
+v0108A6E8_0 .net *"_s17", 3 0, L_0108FB00; 1 drivers
+v0108A530_0 .net *"_s3", 3 0, L_0108CC78; 1 drivers
+v0108A8A0_0 .net *"_s6", 0 0, C4<0>; 1 drivers
+v0108A740_0 .net *"_s7", 3 0, L_0108CCD0; 1 drivers
+L_0108CDD8 .part L_0108FB00, 3, 1;
+L_0108CC20 .part L_0108FB00, 0, 3;
+L_0108CC78 .concat [ 3 1 0 0], v0108A798_0, C4<0>;
+L_0108CCD0 .concat [ 3 1 0 0], v01089FB0_0, C4<0>;
+L_0108CD28 .arith/sum 4, L_0108CC78, L_0108CCD0;
+L_0108CD80 .concat [ 1 3 0 0], v0108A008_0, C4<000>;
+L_0108FB00 .arith/sum 4, L_0108CD28, L_0108CD80;
+S_0104F5E8 .scope module, "adder_gl" "cla_gl" 3 13, 4 49, S_0104E9B0;
+ .timescale -9 -12;
+v01089B00_0 .alias "A", 2 0, v0108A8F8_0;
+v01089B58_0 .alias "B", 2 0, v0108A378_0;
+v010899F8_0 .alias "C0", 0 0, v0108A1C0_0;
+v01089948_0 .alias "C3", 0 0, v0108A848_0;
+v01089A50_0 .alias "S", 2 0, v01089EA8_0;
+v01089BB0 .array "c", 0 2;
+v01089BB0_0 .net v01089BB0 0, 0 0, C4<z>; 0 drivers
+v01089BB0_1 .net v01089BB0 1, 0 0, L_0108D2C8; 1 drivers
+v01089BB0_2 .net v01089BB0 2, 0 0, L_010889F8; 1 drivers
+RS_0105408C .resolv tri, L_0108D0D0, L_01088870, L_01086488, C4<z>;
+v01089C08_0 .net8 "dc", 0 0, RS_0105408C; 3 drivers
+v01089CB8 .array "g", 0 2;
+v01089CB8_0 .net v01089CB8 0, 0 0, L_0108D4C0; 1 drivers
+v01089CB8_1 .net v01089CB8 1, 0 0, L_01088918; 1 drivers
+v01089CB8_2 .net v01089CB8 2, 0 0, L_010864C0; 1 drivers
+v01089AA8 .array "p", 0 2;
+v01089AA8_0 .net v01089AA8 0, 0 0, L_0108D488; 1 drivers
+v01089AA8_1 .net v01089AA8 1, 0 0, L_01088B80; 1 drivers
+v01089AA8_2 .net v01089AA8 2, 0 0, L_01086450; 1 drivers
+v010899A0_0 .net "w0", 0 0, L_0108D1B0; 1 drivers
+v01089D68_0 .net "w1", 0 0, L_010886E8; 1 drivers
+v01089C60_0 .net "w2", 0 0, L_01088988; 1 drivers
+v01089D10_0 .net "w3", 0 0, L_01088C60; 1 drivers
+v01089DC0_0 .net "w4", 0 0, L_0108D220; 1 drivers
+v0108A480_0 .net "w5", 0 0, L_01086338; 1 drivers
+v0108A168_0 .net "w6", 0 0, L_01086290; 1 drivers
+L_0108FCB8 .part/pv L_0108D098, 0, 1, 3;
+L_0108FD10 .part v0108A798_0, 0, 1;
+L_0108F630 .part v01089FB0_0, 0, 1;
+L_0108F898 .part v0108A798_0, 0, 1;
+L_0108FA50 .part v01089FB0_0, 0, 1;
+L_0108F7E8 .part v0108A798_0, 0, 1;
+L_0108FDC0 .part v01089FB0_0, 0, 1;
+L_0108FAA8 .part/pv L_01088B48, 1, 1, 3;
+L_0108FC08 .part v0108A798_0, 1, 1;
+L_0108FB58 .part v01089FB0_0, 1, 1;
+L_0108F478 .part v0108A798_0, 1, 1;
+L_0108FD68 .part v01089FB0_0, 1, 1;
+L_0108FBB0 .part v0108A798_0, 1, 1;
+L_0108F4D0 .part v01089FB0_0, 1, 1;
+L_0108FC60 .part/pv L_01086418, 2, 1, 3;
+L_0108F528 .part v0108A798_0, 2, 1;
+L_0108F6E0 .part v01089FB0_0, 2, 1;
+L_0108F580 .part v0108A798_0, 2, 1;
+L_0108F840 .part v01089FB0_0, 2, 1;
+L_0108F5D8 .part v0108A798_0, 2, 1;
+L_0108F688 .part v01089FB0_0, 2, 1;
+S_01046AB0 .scope module, "fa1" "FA" 4 59, 4 12, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D098 .functor BUFZ 1, L_0108CFF0, C4<0>, C4<0>, C4<0>;
+v01088FA8_0 .net "A", 0 0, L_0108FD10; 1 drivers
+v01089210_0 .net "B", 0 0, L_0108F630; 1 drivers
+v01089268_0 .alias "CI", 0 0, v0108A1C0_0;
+v010892C0_0 .alias "CO", 0 0, v01089C08_0;
+v01089370_0 .net "S", 0 0, L_0108D098; 1 drivers
+v01089580_0 .net "c0", 0 0, L_0108CF80; 1 drivers
+v010895D8_0 .net "c1", 0 0, L_0108D178; 1 drivers
+v01089630_0 .net "s0", 0 0, L_0108D450; 1 drivers
+v01089688_0 .net "s1", 0 0, L_0108CFF0; 1 drivers
+S_01046890 .scope module, "ha0" "HA" 4 14, 4 6, S_01046AB0;
+ .timescale -9 -12;
+v01088EF8_0 .alias "A", 0 0, v01088FA8_0;
+v01089528_0 .alias "B", 0 0, v01089210_0;
+v01088F50_0 .alias "C", 0 0, v01089580_0;
+v010891B8_0 .alias "S", 0 0, v01089630_0;
+S_010462B8 .scope module, "g0" "XOR" 4 7, 2 24, S_01046890;
+ .timescale -9 -12;
+L_0108D450/d .functor XOR 1, L_0108FD10, L_0108F630, C4<0>, C4<0>;
+L_0108D450 .delay (5000,5000,5000) L_0108D450/d;
+v01089420_0 .alias "A", 0 0, v01088FA8_0;
+v01089478_0 .alias "B", 0 0, v01089210_0;
+v01088EA0_0 .alias "Y", 0 0, v01089630_0;
+S_01046560 .scope module, "g1" "AND" 4 8, 2 12, S_01046890;
+ .timescale -9 -12;
+L_0108CF80/d .functor AND 1, L_0108FD10, L_0108F630, C4<1>, C4<1>;
+L_0108CF80 .delay (3000,3000,3000) L_0108CF80/d;
+v01089790_0 .alias "A", 0 0, v01088FA8_0;
+v01089058_0 .alias "B", 0 0, v01089210_0;
+v01089898_0 .alias "Y", 0 0, v01089580_0;
+S_01046340 .scope module, "ha1" "HA" 4 15, 4 6, S_01046AB0;
+ .timescale -9 -12;
+v01089738_0 .alias "A", 0 0, v01089630_0;
+v01089318_0 .alias "B", 0 0, v0108A1C0_0;
+v010890B0_0 .alias "C", 0 0, v010895D8_0;
+v01089160_0 .alias "S", 0 0, v01089688_0;
+S_010461A8 .scope module, "g0" "XOR" 4 7, 2 24, S_01046340;
+ .timescale -9 -12;
+L_0108CFF0/d .functor XOR 1, L_0108D450, v0108A008_0, C4<0>, C4<0>;
+L_0108CFF0 .delay (5000,5000,5000) L_0108CFF0/d;
+v01089108_0 .alias "A", 0 0, v01089630_0;
+v010893C8_0 .alias "B", 0 0, v0108A1C0_0;
+v010896E0_0 .alias "Y", 0 0, v01089688_0;
+S_010463C8 .scope module, "g1" "AND" 4 8, 2 12, S_01046340;
+ .timescale -9 -12;
+L_0108D178/d .functor AND 1, L_0108D450, v0108A008_0, C4<1>, C4<1>;
+L_0108D178 .delay (3000,3000,3000) L_0108D178/d;
+v010894D0_0 .alias "A", 0 0, v01089630_0;
+v01089840_0 .alias "B", 0 0, v0108A1C0_0;
+v01088E48_0 .alias "Y", 0 0, v010895D8_0;
+S_01046120 .scope module, "or0" "OR" 4 17, 2 20, S_01046AB0;
+ .timescale -9 -12;
+L_0108D0D0/d .functor OR 1, L_0108CF80, L_0108D178, C4<0>, C4<0>;
+L_0108D0D0 .delay (3000,3000,3000) L_0108D0D0/d;
+v010897E8_0 .alias "A", 0 0, v01089580_0;
+v01089000_0 .alias "B", 0 0, v010895D8_0;
+v010898F0_0 .alias "Y", 0 0, v01089C08_0;
+S_0104F9A0 .scope module, "or1" "OR" 4 60, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D488/d .functor OR 1, L_0108F898, L_0108FA50, C4<0>, C4<0>;
+L_0108D488 .delay (3000,3000,3000) L_0108D488/d;
+v010883F8_0 .net "A", 0 0, L_0108F898; 1 drivers
+v01088450_0 .net "B", 0 0, L_0108FA50; 1 drivers
+v01088240_0 .alias "Y", 0 0, v01089AA8_0;
+S_0104F808 .scope module, "ad1" "AND" 4 61, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D4C0/d .functor AND 1, L_0108F7E8, L_0108FDC0, C4<1>, C4<1>;
+L_0108D4C0 .delay (3000,3000,3000) L_0108D4C0/d;
+v01088190_0 .net "A", 0 0, L_0108F7E8; 1 drivers
+v01088298_0 .net "B", 0 0, L_0108FDC0; 1 drivers
+v01088348_0 .alias "Y", 0 0, v01089CB8_0;
+S_0104F780 .scope module, "ad2" "AND" 4 62, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D1B0/d .functor AND 1, L_0108D488, v0108A008_0, C4<1>, C4<1>;
+L_0108D1B0 .delay (3000,3000,3000) L_0108D1B0/d;
+v01088500_0 .alias "A", 0 0, v01089AA8_0;
+v01088138_0 .alias "B", 0 0, v0108A1C0_0;
+v010881E8_0 .alias "Y", 0 0, v010899A0_0;
+S_0104F918 .scope module, "or2" "OR" 4 63, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D2C8/d .functor OR 1, L_0108D4C0, L_0108D1B0, C4<0>, C4<0>;
+L_0108D2C8 .delay (3000,3000,3000) L_0108D2C8/d;
+v01088558_0 .alias "A", 0 0, v01089CB8_0;
+v010885B0_0 .alias "B", 0 0, v010899A0_0;
+v010883A0_0 .alias "Y", 0 0, v01089BB0_1;
+S_01050198 .scope module, "fa2" "FA" 4 65, 4 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01088B48 .functor BUFZ 1, L_0108D568, C4<0>, C4<0>, C4<0>;
+v01087F80_0 .net "A", 0 0, L_0108FC08; 1 drivers
+v010877F0_0 .net "B", 0 0, L_0108FB58; 1 drivers
+v010880E0_0 .alias "CI", 0 0, v01089BB0_1;
+v01087DC8_0 .alias "CO", 0 0, v01089C08_0;
+v01087E20_0 .net "S", 0 0, L_01088B48; 1 drivers
+v01087E78_0 .net "c0", 0 0, L_0108D5A0; 1 drivers
+v01087638_0 .net "c1", 0 0, L_0108D5D8; 1 drivers
+v010882F0_0 .net "s0", 0 0, L_0108D300; 1 drivers
+v010884A8_0 .net "s1", 0 0, L_0108D568; 1 drivers
+S_0104FF78 .scope module, "ha0" "HA" 4 14, 4 6, S_01050198;
+ .timescale -9 -12;
+v01087A58_0 .alias "A", 0 0, v01087F80_0;
+v010876E8_0 .alias "B", 0 0, v010877F0_0;
+v01087740_0 .alias "C", 0 0, v01087E78_0;
+v01087D70_0 .alias "S", 0 0, v010882F0_0;
+S_01050000 .scope module, "g0" "XOR" 4 7, 2 24, S_0104FF78;
+ .timescale -9 -12;
+L_0108D300/d .functor XOR 1, L_0108FC08, L_0108FB58, C4<0>, C4<0>;
+L_0108D300 .delay (5000,5000,5000) L_0108D300/d;
+v01087690_0 .alias "A", 0 0, v01087F80_0;
+v01087CC0_0 .alias "B", 0 0, v010877F0_0;
+v01088088_0 .alias "Y", 0 0, v010882F0_0;
+S_0104FDE0 .scope module, "g1" "AND" 4 8, 2 12, S_0104FF78;
+ .timescale -9 -12;
+L_0108D5A0/d .functor AND 1, L_0108FC08, L_0108FB58, C4<1>, C4<1>;
+L_0108D5A0 .delay (3000,3000,3000) L_0108D5A0/d;
+v01087B60_0 .alias "A", 0 0, v01087F80_0;
+v01087C10_0 .alias "B", 0 0, v010877F0_0;
+v01087A00_0 .alias "Y", 0 0, v01087E78_0;
+S_010503B8 .scope module, "ha1" "HA" 4 15, 4 6, S_01050198;
+ .timescale -9 -12;
+v01087D18_0 .alias "A", 0 0, v010882F0_0;
+v01087B08_0 .alias "B", 0 0, v01089BB0_1;
+v01088030_0 .alias "C", 0 0, v01087638_0;
+v01087F28_0 .alias "S", 0 0, v010884A8_0;
+S_01050440 .scope module, "g0" "XOR" 4 7, 2 24, S_010503B8;
+ .timescale -9 -12;
+L_0108D568/d .functor XOR 1, L_0108D300, L_0108D2C8, C4<0>, C4<0>;
+L_0108D568 .delay (5000,5000,5000) L_0108D568/d;
+v01087798_0 .alias "A", 0 0, v010882F0_0;
+v010879A8_0 .alias "B", 0 0, v01089BB0_1;
+v010878F8_0 .alias "Y", 0 0, v010884A8_0;
+S_0104FE68 .scope module, "g1" "AND" 4 8, 2 12, S_010503B8;
+ .timescale -9 -12;
+L_0108D5D8/d .functor AND 1, L_0108D300, L_0108D2C8, C4<1>, C4<1>;
+L_0108D5D8 .delay (3000,3000,3000) L_0108D5D8/d;
+v01087AB0_0 .alias "A", 0 0, v010882F0_0;
+v01087C68_0 .alias "B", 0 0, v01089BB0_1;
+v01087FD8_0 .alias "Y", 0 0, v01087638_0;
+S_01050330 .scope module, "or0" "OR" 4 17, 2 20, S_01050198;
+ .timescale -9 -12;
+L_01088870/d .functor OR 1, L_0108D5A0, L_0108D5D8, C4<0>, C4<0>;
+L_01088870 .delay (3000,3000,3000) L_01088870/d;
+v01087950_0 .alias "A", 0 0, v01087E78_0;
+v010878A0_0 .alias "B", 0 0, v01087638_0;
+v01087BB8_0 .alias "Y", 0 0, v01089C08_0;
+S_0104FC48 .scope module, "or3" "OR" 4 66, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_01088B80/d .functor OR 1, L_0108F478, L_0108FD68, C4<0>, C4<0>;
+L_01088B80 .delay (3000,3000,3000) L_01088B80/d;
+v010874F8_0 .net "A", 0 0, L_0108F478; 1 drivers
+v01087ED0_0 .net "B", 0 0, L_0108FD68; 1 drivers
+v01087848_0 .alias "Y", 0 0, v01089AA8_1;
+S_0104FAB0 .scope module, "ad3" "AND" 4 67, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01088918/d .functor AND 1, L_0108FBB0, L_0108F4D0, C4<1>, C4<1>;
+L_01088918 .delay (3000,3000,3000) L_01088918/d;
+v010872E8_0 .net "A", 0 0, L_0108FBB0; 1 drivers
+v01087398_0 .net "B", 0 0, L_0108F4D0; 1 drivers
+v01087448_0 .alias "Y", 0 0, v01089CB8_1;
+S_01050550 .scope module, "ad4" "AND" 4 68, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_010886E8/d .functor AND 1, L_01088B80, L_0108D4C0, C4<1>, C4<1>;
+L_010886E8 .delay (3000,3000,3000) L_010886E8/d;
+v01087238_0 .alias "A", 0 0, v01089AA8_1;
+v01087188_0 .alias "B", 0 0, v01089CB8_0;
+v01087340_0 .alias "Y", 0 0, v01089D68_0;
+S_01050110 .scope module, "ad5" "AND" 4 69, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01088988/d .functor AND 1, L_01088B80, L_0108D1B0, C4<1>, C4<1>;
+L_01088988 .delay (3000,3000,3000) L_01088988/d;
+v010871E0_0 .alias "A", 0 0, v01089AA8_1;
+v01087130_0 .alias "B", 0 0, v010899A0_0;
+v010873F0_0 .alias "Y", 0 0, v01089C60_0;
+S_010502A8 .scope module, "or4" "OR" 4 70, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_01088C60/d .functor OR 1, L_01088918, L_010886E8, C4<0>, C4<0>;
+L_01088C60 .delay (3000,3000,3000) L_01088C60/d;
+v01087290_0 .alias "A", 0 0, v01089CB8_1;
+v01087550_0 .alias "B", 0 0, v01089D68_0;
+v010874A0_0 .alias "Y", 0 0, v01089D10_0;
+S_010504C8 .scope module, "or5" "OR" 4 71, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_010889F8/d .functor OR 1, L_01088988, L_01088C60, C4<0>, C4<0>;
+L_010889F8 .delay (3000,3000,3000) L_010889F8/d;
+v01086AA8_0 .alias "A", 0 0, v01089C60_0;
+v01086948_0 .alias "B", 0 0, v01089D10_0;
+v010875A8_0 .alias "Y", 0 0, v01089BB0_2;
+S_01050088 .scope module, "fa3" "FA" 4 73, 4 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01086418 .functor BUFZ 1, L_01088A30, C4<0>, C4<0>, C4<0>;
+v01086EC8_0 .net "A", 0 0, L_0108F528; 1 drivers
+v01086CB8_0 .net "B", 0 0, L_0108F6E0; 1 drivers
+v01086F20_0 .alias "CI", 0 0, v01089BB0_2;
+v010867E8_0 .alias "CO", 0 0, v01089C08_0;
+v01086D10_0 .net "S", 0 0, L_01086418; 1 drivers
+v01087028_0 .net "c0", 0 0, L_010886B0; 1 drivers
+v01086840_0 .net "c1", 0 0, L_010863A8; 1 drivers
+v01086898_0 .net "s0", 0 0, L_01088C98; 1 drivers
+v010868F0_0 .net "s1", 0 0, L_01088A30; 1 drivers
+S_01050220 .scope module, "ha0" "HA" 4 14, 4 6, S_01050088;
+ .timescale -9 -12;
+v01086738_0 .alias "A", 0 0, v01086EC8_0;
+v01086688_0 .alias "B", 0 0, v01086CB8_0;
+v01086C60_0 .alias "C", 0 0, v01087028_0;
+v01086D68_0 .alias "S", 0 0, v01086898_0;
+S_0104FD58 .scope module, "g0" "XOR" 4 7, 2 24, S_01050220;
+ .timescale -9 -12;
+L_01088C98/d .functor XOR 1, L_0108F528, L_0108F6E0, C4<0>, C4<0>;
+L_01088C98 .delay (5000,5000,5000) L_01088C98/d;
+v010866E0_0 .alias "A", 0 0, v01086EC8_0;
+v01086C08_0 .alias "B", 0 0, v01086CB8_0;
+v01086F78_0 .alias "Y", 0 0, v01086898_0;
+S_0104FCD0 .scope module, "g1" "AND" 4 8, 2 12, S_01050220;
+ .timescale -9 -12;
+L_010886B0/d .functor AND 1, L_0108F528, L_0108F6E0, C4<1>, C4<1>;
+L_010886B0 .delay (3000,3000,3000) L_010886B0/d;
+v01086A50_0 .alias "A", 0 0, v01086EC8_0;
+v010870D8_0 .alias "B", 0 0, v01086CB8_0;
+v01086BB0_0 .alias "Y", 0 0, v01087028_0;
+S_0104FBC0 .scope module, "ha1" "HA" 4 15, 4 6, S_01050088;
+ .timescale -9 -12;
+v01086B00_0 .alias "A", 0 0, v01086898_0;
+v01086B58_0 .alias "B", 0 0, v01089BB0_2;
+v010869A0_0 .alias "C", 0 0, v01086840_0;
+v010869F8_0 .alias "S", 0 0, v010868F0_0;
+S_0104F890 .scope module, "g0" "XOR" 4 7, 2 24, S_0104FBC0;
+ .timescale -9 -12;
+L_01088A30/d .functor XOR 1, L_01088C98, L_010889F8, C4<0>, C4<0>;
+L_01088A30 .delay (5000,5000,5000) L_01088A30/d;
+v01086FD0_0 .alias "A", 0 0, v01086898_0;
+v01086630_0 .alias "B", 0 0, v01089BB0_2;
+v01086E70_0 .alias "Y", 0 0, v010868F0_0;
+S_0104FB38 .scope module, "g1" "AND" 4 8, 2 12, S_0104FBC0;
+ .timescale -9 -12;
+L_010863A8/d .functor AND 1, L_01088C98, L_010889F8, C4<1>, C4<1>;
+L_010863A8 .delay (3000,3000,3000) L_010863A8/d;
+v01087080_0 .alias "A", 0 0, v01086898_0;
+v01086DC0_0 .alias "B", 0 0, v01089BB0_2;
+v01086E18_0 .alias "Y", 0 0, v01086840_0;
+S_0104FEF0 .scope module, "or0" "OR" 4 17, 2 20, S_01050088;
+ .timescale -9 -12;
+L_01086488/d .functor OR 1, L_010886B0, L_010863A8, C4<0>, C4<0>;
+L_01086488 .delay (3000,3000,3000) L_01086488/d;
+v01085B10_0 .alias "A", 0 0, v01087028_0;
+v01085220_0 .alias "B", 0 0, v01086840_0;
+v01086790_0 .alias "Y", 0 0, v01089C08_0;
+S_0104FA28 .scope module, "or6" "OR" 4 74, 2 20, S_0104F5E8;
+ .timescale -9 -12;
+L_01086450/d .functor OR 1, L_0108F580, L_0108F840, C4<0>, C4<0>;
+L_01086450 .delay (3000,3000,3000) L_01086450/d;
+v01085A08_0 .net "A", 0 0, L_0108F580; 1 drivers
+v01085A60_0 .net "B", 0 0, L_0108F840; 1 drivers
+v01085AB8_0 .alias "Y", 0 0, v01089AA8_2;
+S_0104F4D8 .scope module, "ad6" "AND" 4 75, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_010864C0/d .functor AND 1, L_0108F5D8, L_0108F688, C4<1>, C4<1>;
+L_010864C0 .delay (3000,3000,3000) L_010864C0/d;
+v01085C70_0 .net "A", 0 0, L_0108F5D8; 1 drivers
+v01085CC8_0 .net "B", 0 0, L_0108F688; 1 drivers
+v010859B0_0 .alias "Y", 0 0, v01089CB8_2;
+S_0104F450 .scope module, "ad7" "AND" 4 76, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_0108D220/d .functor AND 1, L_01086450, L_01088918, C4<1>, C4<1>;
+L_0108D220 .delay (3000,3000,3000) L_0108D220/d;
+v010856F0_0 .alias "A", 0 0, v01089AA8_2;
+v01085900_0 .alias "B", 0 0, v01089CB8_1;
+v01085278_0 .alias "Y", 0 0, v01089DC0_0;
+S_0104F2B8 .scope module, "ad8" "AND" 4 77, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01086338/d .functor AND 1, L_01086450, L_010886E8, C4<1>, C4<1>;
+L_01086338 .delay (3000,3000,3000) L_01086338/d;
+v01085430_0 .alias "A", 0 0, v01089AA8_2;
+v01085590_0 .alias "B", 0 0, v01089D68_0;
+v01085698_0 .alias "Y", 0 0, v0108A480_0;
+S_0104F1A8 .scope module, "ad9" "AND" 4 78, 2 12, S_0104F5E8;
+ .timescale -9 -12;
+L_01086290/d .functor AND 1, L_01086450, L_01088988, C4<1>, C4<1>;
+L_01086290 .delay (3000,3000,3000) L_01086290/d;
+v01085958_0 .alias "A", 0 0, v01089AA8_2;
+v01085BC0_0 .alias "B", 0 0, v01089C60_0;
+v01085C18_0 .alias "Y", 0 0, v0108A168_0;
+S_0104F3C8 .scope module, "or7" "OR4" 4 79, 2 35, S_0104F5E8;
+ .timescale -9 -12;
+v01085328_0 .alias "A", 0 0, v01089CB8_2;
+v010857A0_0 .alias "B", 0 0, v01089DC0_0;
+v01085B68_0 .alias "C", 0 0, v0108A480_0;
+v010853D8_0 .alias "D", 0 0, v0108A168_0;
+v01085380_0 .alias "Y", 0 0, v0108A848_0;
+v010857F8_0 .net "w1", 0 0, L_01086530; 1 drivers
+v010858A8_0 .net "w2", 0 0, L_01091920; 1 drivers
+S_0104E790 .scope module, "g0" "OR" 2 37, 2 20, S_0104F3C8;
+ .timescale -9 -12;
+L_01086530/d .functor OR 1, L_010864C0, L_0108D220, C4<0>, C4<0>;
+L_01086530 .delay (3000,3000,3000) L_01086530/d;
+v010852D0_0 .alias "A", 0 0, v01089CB8_2;
+v01085748_0 .alias "B", 0 0, v01089DC0_0;
+v01085640_0 .alias "Y", 0 0, v010857F8_0;
+S_0104F120 .scope module, "g1" "OR" 2 38, 2 20, S_0104F3C8;
+ .timescale -9 -12;
+L_01091920/d .functor OR 1, L_01086338, L_01086290, C4<0>, C4<0>;
+L_01091920 .delay (3000,3000,3000) L_01091920/d;
+v01085538_0 .alias "A", 0 0, v0108A480_0;
+v01085850_0 .alias "B", 0 0, v0108A168_0;
+v010855E8_0 .alias "Y", 0 0, v010858A8_0;
+S_0104E928 .scope module, "g2" "OR" 2 39, 2 20, S_0104F3C8;
+ .timescale -9 -12;
+L_01091680/d .functor OR 1, L_01086530, L_01091920, C4<0>, C4<0>;
+L_01091680 .delay (3000,3000,3000) L_01091680/d;
+v01085F30_0 .alias "A", 0 0, v010857F8_0;
+v01085488_0 .alias "B", 0 0, v010858A8_0;
+v010854E0_0 .alias "Y", 0 0, v0108A848_0;
+S_0104EF00 .scope module, "rca_gl" "rca_gl" 4 32;
+ .timescale -9 -12;
+v0108C960_0 .net "A", 2 0, C4<zzz>; 0 drivers
+v0108CB70_0 .net "B", 2 0, C4<zzz>; 0 drivers
+v0108C9B8_0 .net "C0", 0 0, C4<z>; 0 drivers
+v0108CA68_0 .net "C3", 0 0, L_01091530; 1 drivers
+RS_0105486C .resolv tri, L_0108F738, L_0108F948, L_0108E710, C4<zzz>;
+v0108CAC0_0 .net8 "S", 2 0, RS_0105486C; 3 drivers
+v0108CB18_0 .net "c1", 0 0, L_010913E0; 1 drivers
+v0108CBC8_0 .net "c2", 0 0, L_01091610; 1 drivers
+L_0108F738 .part/pv L_010915A0, 0, 1, 3;
+L_0108F790 .part C4<zzz>, 0, 1;
+L_0108F8F0 .part C4<zzz>, 0, 1;
+L_0108F948 .part/pv L_01091840, 1, 1, 3;
+L_0108F9A0 .part C4<zzz>, 1, 1;
+L_0108F9F8 .part C4<zzz>, 1, 1;
+L_0108E710 .part/pv L_01091648, 2, 1, 3;
+L_0108E240 .part C4<zzz>, 2, 1;
+L_0108E608 .part C4<zzz>, 2, 1;
+S_01045B48 .scope module, "fa0" "FA" 4 41, 4 12, S_0104EF00;
+ .timescale -9 -12;
+L_010915A0 .functor BUFZ 1, L_010914C0, C4<0>, C4<0>, C4<0>;
+v0108C388_0 .net "A", 0 0, L_0108F790; 1 drivers
+v0108C3E0_0 .net "B", 0 0, L_0108F8F0; 1 drivers
+v0108C438_0 .alias "CI", 0 0, v0108C9B8_0;
+v0108C490_0 .alias "CO", 0 0, v0108CB18_0;
+v0108C4E8_0 .net "S", 0 0, L_010915A0; 1 drivers
+v0108C540_0 .net "c0", 0 0, L_010912C8; 1 drivers
+v0108C6F8_0 .net "c1", 0 0, L_01091370; 1 drivers
+v0108C7A8_0 .net "s0", 0 0, L_01091808; 1 drivers
+v0108CA10_0 .net "s1", 0 0, L_010914C0; 1 drivers
+S_01045460 .scope module, "ha0" "HA" 4 14, 4 6, S_01045B48;
+ .timescale -9 -12;
+v0108BF10_0 .alias "A", 0 0, v0108C388_0;
+v0108C120_0 .alias "B", 0 0, v0108C3E0_0;
+v0108C5F0_0 .alias "C", 0 0, v0108C540_0;
+v0108C6A0_0 .alias "S", 0 0, v0108C7A8_0;
+S_01045C58 .scope module, "g0" "XOR" 4 7, 2 24, S_01045460;
+ .timescale -9 -12;
+L_01091808/d .functor XOR 1, L_0108F790, L_0108F8F0, C4<0>, C4<0>;
+L_01091808 .delay (5000,5000,5000) L_01091808/d;
+v0108BEB8_0 .alias "A", 0 0, v0108C388_0;
+v0108C330_0 .alias "B", 0 0, v0108C3E0_0;
+v0108C0C8_0 .alias "Y", 0 0, v0108C7A8_0;
+S_01045570 .scope module, "g1" "AND" 4 8, 2 12, S_01045460;
+ .timescale -9 -12;
+L_010912C8/d .functor AND 1, L_0108F790, L_0108F8F0, C4<1>, C4<1>;
+L_010912C8 .delay (3000,3000,3000) L_010912C8/d;
+v0108BE60_0 .alias "A", 0 0, v0108C388_0;
+v0108C8B0_0 .alias "B", 0 0, v0108C3E0_0;
+v0108C2D8_0 .alias "Y", 0 0, v0108C540_0;
+S_010450A8 .scope module, "ha1" "HA" 4 15, 4 6, S_01045B48;
+ .timescale -9 -12;
+v0108C070_0 .alias "A", 0 0, v0108C7A8_0;
+v0108C598_0 .alias "B", 0 0, v0108C9B8_0;
+v0108C858_0 .alias "C", 0 0, v0108C6F8_0;
+v0108C178_0 .alias "S", 0 0, v0108CA10_0;
+S_01045790 .scope module, "g0" "XOR" 4 7, 2 24, S_010450A8;
+ .timescale -9 -12;
+L_010914C0/d .functor XOR 1, L_01091808, C4<z>, C4<0>, C4<0>;
+L_010914C0 .delay (5000,5000,5000) L_010914C0/d;
+v0108BFC0_0 .alias "A", 0 0, v0108C7A8_0;
+v0108C800_0 .alias "B", 0 0, v0108C9B8_0;
+v0108C280_0 .alias "Y", 0 0, v0108CA10_0;
+S_01045130 .scope module, "g1" "AND" 4 8, 2 12, S_010450A8;
+ .timescale -9 -12;
+L_01091370/d .functor AND 1, L_01091808, C4<z>, C4<1>, C4<1>;
+L_01091370 .delay (3000,3000,3000) L_01091370/d;
+v0108C750_0 .alias "A", 0 0, v0108C7A8_0;
+v0108C228_0 .alias "B", 0 0, v0108C9B8_0;
+v0108C648_0 .alias "Y", 0 0, v0108C6F8_0;
+S_01045928 .scope module, "or0" "OR" 4 17, 2 20, S_01045B48;
+ .timescale -9 -12;
+L_010913E0/d .functor OR 1, L_010912C8, L_01091370, C4<0>, C4<0>;
+L_010913E0 .delay (3000,3000,3000) L_010913E0/d;
+v0108C018_0 .alias "A", 0 0, v0108C540_0;
+v0108C908_0 .alias "B", 0 0, v0108C6F8_0;
+v0108BF68_0 .alias "Y", 0 0, v0108CB18_0;
+S_01046808 .scope module, "fa1" "FA" 4 42, 4 12, S_0104EF00;
+ .timescale -9 -12;
+L_01091840 .functor BUFZ 1, L_01091450, C4<0>, C4<0>, C4<0>;
+v0108BC70_0 .net "A", 0 0, L_0108F9A0; 1 drivers
+v0108BB10_0 .net "B", 0 0, L_0108F9F8; 1 drivers
+v0108BD20_0 .alias "CI", 0 0, v0108CB18_0;
+v0108BDD0_0 .alias "CO", 0 0, v0108CBC8_0;
+v0108B958_0 .net "S", 0 0, L_01091840; 1 drivers
+v0108B9B0_0 .net "c0", 0 0, L_010916F0; 1 drivers
+v0108BA08_0 .net "c1", 0 0, L_010915D8; 1 drivers
+v0108BAB8_0 .net "s0", 0 0, L_01091568; 1 drivers
+v0108C1D0_0 .net "s1", 0 0, L_01091450; 1 drivers
+S_01046EF0 .scope module, "ha0" "HA" 4 14, 4 6, S_01046808;
+ .timescale -9 -12;
+v0108BD78_0 .alias "A", 0 0, v0108BC70_0;
+v0108BBC0_0 .alias "B", 0 0, v0108BB10_0;
+v0108BB68_0 .alias "C", 0 0, v0108B9B0_0;
+v0108BC18_0 .alias "S", 0 0, v0108BAB8_0;
+S_010453D8 .scope module, "g0" "XOR" 4 7, 2 24, S_01046EF0;
+ .timescale -9 -12;
+L_01091568/d .functor XOR 1, L_0108F9A0, L_0108F9F8, C4<0>, C4<0>;
+L_01091568 .delay (5000,5000,5000) L_01091568/d;
+v0108AF60_0 .alias "A", 0 0, v0108BC70_0;
+v0108BCC8_0 .alias "B", 0 0, v0108BB10_0;
+v0108BA60_0 .alias "Y", 0 0, v0108BAB8_0;
+S_010458A0 .scope module, "g1" "AND" 4 8, 2 12, S_01046EF0;
+ .timescale -9 -12;
+L_010916F0/d .functor AND 1, L_0108F9A0, L_0108F9F8, C4<1>, C4<1>;
+L_010916F0 .delay (3000,3000,3000) L_010916F0/d;
+v0108B748_0 .alias "A", 0 0, v0108BC70_0;
+v0108B850_0 .alias "B", 0 0, v0108BB10_0;
+v0108B7A0_0 .alias "Y", 0 0, v0108B9B0_0;
+S_01046CD0 .scope module, "ha1" "HA" 4 15, 4 6, S_01046808;
+ .timescale -9 -12;
+v0108B5E8_0 .alias "A", 0 0, v0108BAB8_0;
+v0108B640_0 .alias "B", 0 0, v0108CB18_0;
+v0108B8A8_0 .alias "C", 0 0, v0108BA08_0;
+v0108B6F0_0 .alias "S", 0 0, v0108C1D0_0;
+S_01046DE0 .scope module, "g0" "XOR" 4 7, 2 24, S_01046CD0;
+ .timescale -9 -12;
+L_01091450/d .functor XOR 1, L_01091568, L_010913E0, C4<0>, C4<0>;
+L_01091450 .delay (5000,5000,5000) L_01091450/d;
+v0108B430_0 .alias "A", 0 0, v0108BAB8_0;
+v0108B4E0_0 .alias "B", 0 0, v0108CB18_0;
+v0108B538_0 .alias "Y", 0 0, v0108C1D0_0;
+S_01046D58 .scope module, "g1" "AND" 4 8, 2 12, S_01046CD0;
+ .timescale -9 -12;
+L_010915D8/d .functor AND 1, L_01091568, L_010913E0, C4<1>, C4<1>;
+L_010915D8 .delay (3000,3000,3000) L_010915D8/d;
+v0108B380_0 .alias "A", 0 0, v0108BAB8_0;
+v0108B488_0 .alias "B", 0 0, v0108CB18_0;
+v0108B7F8_0 .alias "Y", 0 0, v0108BA08_0;
+S_01046BC0 .scope module, "or0" "OR" 4 17, 2 20, S_01046808;
+ .timescale -9 -12;
+L_01091610/d .functor OR 1, L_010916F0, L_010915D8, C4<0>, C4<0>;
+L_01091610 .delay (3000,3000,3000) L_01091610/d;
+v0108B170_0 .alias "A", 0 0, v0108B9B0_0;
+v0108B2D0_0 .alias "B", 0 0, v0108BA08_0;
+v0108B3D8_0 .alias "Y", 0 0, v0108CBC8_0;
+S_01046230 .scope module, "fa2" "FA" 4 43, 4 12, S_0104EF00;
+ .timescale -9 -12;
+L_01091648 .functor BUFZ 1, L_010913A8, C4<0>, C4<0>, C4<0>;
+v0108B1C8_0 .net "A", 0 0, L_0108E240; 1 drivers
+v0108B220_0 .net "B", 0 0, L_0108E608; 1 drivers
+v0108B328_0 .alias "CI", 0 0, v0108CBC8_0;
+v0108B010_0 .alias "CO", 0 0, v0108CA68_0;
+v0108B900_0 .net "S", 0 0, L_01091648; 1 drivers
+v0108B590_0 .net "c0", 0 0, L_01091878; 1 drivers
+v0108B068_0 .net "c1", 0 0, L_01091760; 1 drivers
+v0108B0C0_0 .net "s0", 0 0, L_01091290; 1 drivers
+v0108B118_0 .net "s1", 0 0, L_010913A8; 1 drivers
+S_01046780 .scope module, "ha0" "HA" 4 14, 4 6, S_01046230;
+ .timescale -9 -12;
+v0108AE58_0 .alias "A", 0 0, v0108B1C8_0;
+v0108B698_0 .alias "B", 0 0, v0108B220_0;
+v0108AF08_0 .alias "C", 0 0, v0108B590_0;
+v0108AFB8_0 .alias "S", 0 0, v0108B0C0_0;
+S_01046B38 .scope module, "g0" "XOR" 4 7, 2 24, S_01046780;
+ .timescale -9 -12;
+L_01091290/d .functor XOR 1, L_0108E240, L_0108E608, C4<0>, C4<0>;
+L_01091290 .delay (5000,5000,5000) L_01091290/d;
+v0108AB08_0 .alias "A", 0 0, v0108B1C8_0;
+v0108B278_0 .alias "B", 0 0, v0108B220_0;
+v0108AEB0_0 .alias "Y", 0 0, v0108B0C0_0;
+S_01046A28 .scope module, "g1" "AND" 4 8, 2 12, S_01046780;
+ .timescale -9 -12;
+L_01091878/d .functor AND 1, L_0108E240, L_0108E608, C4<1>, C4<1>;
+L_01091878 .delay (3000,3000,3000) L_01091878/d;
+v0108AA00_0 .alias "A", 0 0, v0108B1C8_0;
+v0108AA58_0 .alias "B", 0 0, v0108B220_0;
+v0108AAB0_0 .alias "Y", 0 0, v0108B590_0;
+S_010465E8 .scope module, "ha1" "HA" 4 15, 4 6, S_01046230;
+ .timescale -9 -12;
+v0108AC68_0 .alias "A", 0 0, v0108B0C0_0;
+v0108ACC0_0 .alias "B", 0 0, v0108CBC8_0;
+v0108AD18_0 .alias "C", 0 0, v0108B068_0;
+v0108A950_0 .alias "S", 0 0, v0108B118_0;
+S_010466F8 .scope module, "g0" "XOR" 4 7, 2 24, S_010465E8;
+ .timescale -9 -12;
+L_010913A8/d .functor XOR 1, L_01091290, L_01091610, C4<0>, C4<0>;
+L_010913A8 .delay (5000,5000,5000) L_010913A8/d;
+v0108AB60_0 .alias "A", 0 0, v0108B0C0_0;
+v0108AD70_0 .alias "B", 0 0, v0108CBC8_0;
+v0108AC10_0 .alias "Y", 0 0, v0108B118_0;
+S_01046670 .scope module, "g1" "AND" 4 8, 2 12, S_010465E8;
+ .timescale -9 -12;
+L_01091760/d .functor AND 1, L_01091290, L_01091610, C4<1>, C4<1>;
+L_01091760 .delay (3000,3000,3000) L_01091760/d;
+v0108A9A8_0 .alias "A", 0 0, v0108B0C0_0;
+v0108ADC8_0 .alias "B", 0 0, v0108CBC8_0;
+v0108ABB8_0 .alias "Y", 0 0, v0108B068_0;
+S_010464D8 .scope module, "or0" "OR" 4 17, 2 20, S_01046230;
+ .timescale -9 -12;
+L_01091530/d .functor OR 1, L_01091878, L_01091760, C4<0>, C4<0>;
+L_01091530 .delay (3000,3000,3000) L_01091530/d;
+v0108A320_0 .alias "A", 0 0, v0108B590_0;
+v0108A3D0_0 .alias "B", 0 0, v0108B068_0;
+v0108A428_0 .alias "Y", 0 0, v0108CA68_0;
+    .scope S_0104E9B0;
+T_0 ;
+    %set/v v01089E50_0, 0, 32;
+    %end;
+    .thread T_0;
+    .scope S_0104E9B0;
+T_1 ;
+    %wait E_01048B48;
+    %vpi_func 3 19 "$time", 8, 64;
+    %movi 72, 100, 64;
+    %mod 8, 72, 64;
+    %set/v v0108A060_0, 8, 32;
+    %load/v 8, v01089E50_0, 32;
+    %load/v 40, v0108A060_0, 32;
+    %cmp/s 8, 40, 32;
+    %jmp/0xz  T_1.0, 5;
+    %load/v 8, v0108A060_0, 32;
+    %set/v v01089E50_0, 8, 32;
+    %vpi_func 3 24 "$time", 8, 64;
+    %movi 72, 100, 64;
+    %div 8, 72, 64;
+    %set/v v01089F00_0, 8, 32;
+T_1.0 ;
+    %jmp T_1;
+    .thread T_1, $push;
+    .scope S_0104E9B0;
+T_2 ;
+    %vpi_call 3 33 "$dumpfile", "lab1.vcd";
+    %vpi_call 3 34 "$dumpvars", 1'sb0, S_0104E9B0;
+    %ix/load 0, 1, 0;
+    %assign/v0 v0108A008_0, 0, 0;
+    %ix/load 0, 3, 0;
+    %assign/v0 v01089FB0_0, 0, 0;
+    %ix/load 0, 3, 0;
+    %assign/v0 v0108A798_0, 0, 0;
+    %set/v v0108A218_0, 0, 32;
+T_2.0 ;
+    %load/v 8, v0108A218_0, 32;
+   %cmpi/s 8, 128, 32;
+    %jmp/0xz T_2.1, 5;
+    %set/v v0108A270_0, 0, 32;
+T_2.2 ;
+    %load/v 8, v0108A270_0, 32;
+   %cmpi/s 8, 128, 32;
+    %jmp/0xz T_2.3, 5;
+    %load/v 8, v0108A218_0, 32;
+    %ix/load 0, 1, 0;
+    %assign/v0 v0108A008_0, 0, 8;
+    %ix/load 0, 3, 0;
+    %assign/v0 v01089FB0_0, 0, 9;
+    %ix/load 0, 3, 0;
+    %assign/v0 v0108A798_0, 0, 12;
+    %delay 100000, 0;
+    %load/v 8, v0108A270_0, 32;
+    %ix/load 0, 1, 0;
+    %assign/v0 v0108A008_0, 0, 8;
+    %ix/load 0, 3, 0;
+    %assign/v0 v01089FB0_0, 0, 9;
+    %ix/load 0, 3, 0;
+    %assign/v0 v0108A798_0, 0, 12;
+    %delay 100000, 0;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v0108A270_0, 32;
+    %set/v v0108A270_0, 8, 32;
+    %jmp T_2.2;
+T_2.3 ;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v0108A218_0, 32;
+    %set/v v0108A218_0, 8, 32;
+    %jmp T_2.0;
+T_2.1 ;
+    %load/v 8, v01089F00_0, 32;
+    %movi 40, 2, 32;
+    %mod/s 8, 40, 32;
+    %cmpi/u 8, 1, 32;
+    %jmp/0xz  T_2.4, 4;
+    %load/v 8, v01089F00_0, 32;
+    %movi 40, 2, 32;
+    %div/s 8, 40, 32;
+    %movi 40, 128, 32;
+    %div/s 8, 40, 32;
+    %set/v v0108A110_0, 8, 32;
+    %load/v 8, v01089F00_0, 32;
+    %movi 40, 2, 32;
+    %div/s 8, 40, 32;
+    %movi 40, 128, 32;
+    %mod/s 8, 40, 32;
+    %set/v v0108A2C8_0, 8, 32;
+    %jmp T_2.5;
+T_2.4 ;
+    %load/v 8, v01089F00_0, 32;
+    %mov 40, 39, 1;
+    %movi 41, 2, 33;
+    %div/s 8, 41, 33;
+    %subi 8, 1, 33;
+    %movi 41, 128, 33;
+    %mod/s 8, 41, 33;
+    %set/v v0108A110_0, 8, 32;
+    %load/v 8, v01089F00_0, 32;
+    %movi 40, 2, 32;
+    %div/s 8, 40, 32;
+    %movi 40, 128, 32;
+    %div/s 8, 40, 32;
+    %set/v v0108A2C8_0, 8, 32;
+T_2.5 ;
+    %vpi_call 3 64 "$write", "The maximum delay is %2d ticks on transition", v01089E50_0;
+    %load/v 8, v0108A110_0, 32;
+    %movi 40, 16, 32;
+    %div/s 8, 40, 32;
+    %set/v v0108A798_0, 8, 3;
+    %load/v 8, v0108A110_0, 32;
+    %movi 40, 16, 32;
+    %mod/s 8, 40, 32;
+    %movi 40, 2, 32;
+    %div/s 8, 40, 32;
+    %set/v v01089FB0_0, 8, 3;
+    %load/v 8, v0108A110_0, 32;
+    %movi 40, 2, 32;
+    %mod/s 8, 40, 32;
+    %set/v v0108A008_0, 8, 1;
+    %vpi_call 3 66 "$write", " %b+%b+%b", v0108A798_0, v01089FB0_0, v0108A008_0;
+    %load/v 8, v0108A2C8_0, 32;
+    %movi 40, 16, 32;
+    %div/s 8, 40, 32;
+    %set/v v0108A798_0, 8, 3;
+    %load/v 8, v0108A2C8_0, 32;
+    %movi 40, 16, 32;
+    %mod/s 8, 40, 32;
+    %movi 40, 2, 32;
+    %div/s 8, 40, 32;
+    %set/v v01089FB0_0, 8, 3;
+    %load/v 8, v0108A2C8_0, 32;
+    %movi 40, 2, 32;
+    %mod/s 8, 40, 32;
+    %set/v v0108A008_0, 8, 1;
+    %vpi_call 3 68 "$write", " --> %b+%b+%b\012", v0108A798_0, v01089FB0_0, v0108A008_0;
+    %vpi_call 3 69 "$finish";
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "./gates.v";
+    "lab1.v";
+    "./adders.v";

@@ -1,0 +1,245 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01126EF0 .scope module, "mult_tb" "mult_tb" 2 40;
+ .timescale 0 0;
+v00FCB128_0 .var "A", 3 0;
+v00FCACB0_0 .var "A_old", 3 0;
+v00FCAD08_0 .var "B", 3 0;
+v00FCAD60_0 .var "B_old", 3 0;
+v00FCB0D0_0 .net "P", 7 0, v011297B0_0; 1 drivers
+v00FCAEC0_0 .var "P_ref", 7 0;
+v00FCB338_0 .var "clock", 0 0;
+v00FCAF18_0 .var/i "i", 31 0;
+S_01127990 .scope module, "mult" "mult_fast" 2 54, 2 2, S_01126EF0;
+ .timescale 0 0;
+L_0112C1E8 .functor AND 4, v00FCB180_0, L_00FCB078, C4<1111>, C4<1111>;
+L_00FCC588 .functor AND 4, v00FCB180_0, L_00FCC228, C4<1111>, C4<1111>;
+L_00FCC630 .functor AND 4, v00FCB180_0, L_00FCC2D8, C4<1111>, C4<1111>;
+L_00FCC710 .functor AND 4, v00FCB180_0, L_00FCC330, C4<1111>, C4<1111>;
+v0112AD70_0 .net "A", 3 0, v00FCB128_0; 1 drivers
+v011295D0_0 .net "B", 3 0, v00FCAD08_0; 1 drivers
+v011297B0_0 .var "P", 7 0;
+v00F92510_0 .net *"_s1", 0 0, L_00FCB020; 1 drivers
+v00F93730_0 .net *"_s13", 0 0, L_00FCC120; 1 drivers
+v00F94058_0 .net *"_s14", 3 0, L_00FCC2D8; 1 drivers
+v00F940B0_0 .net *"_s19", 0 0, L_00FCC018; 1 drivers
+v00F94108_0 .net *"_s2", 3 0, L_00FCB078; 1 drivers
+v0112AE80_0 .net *"_s20", 3 0, L_00FCC330; 1 drivers
+v0112AED8_0 .net *"_s7", 0 0, L_00FCC280; 1 drivers
+v0112AF30_0 .net *"_s8", 3 0, L_00FCC228; 1 drivers
+v00FCB180_0 .var "a_s0", 3 0;
+v00FCB2E0_0 .var "b_s0", 3 0;
+v00FCADB8_0 .net "clk", 0 0, v00FCB338_0; 1 drivers
+v00FCAC58_0 .net "pp0", 3 0, L_0112C1E8; 1 drivers
+v00FCAFC8_0 .net "pp1", 4 1, L_00FCC588; 1 drivers
+v00FCAF70_0 .net "pp2", 5 2, L_00FCC630; 1 drivers
+v00FCB1D8_0 .net "pp3", 6 3, L_00FCC710; 1 drivers
+v00FCB230_0 .var "sum1", 5 1;
+v00FCB390_0 .var "sum1_s1", 5 0;
+v00FCB288_0 .var "sum2", 7 2;
+v00FCAE68_0 .var "sum3", 7 3;
+v00FCAE10_0 .var "sum3_s1", 7 2;
+E_00F91C80 .event posedge, v00FCADB8_0;
+E_00F919E0 .event edge, v00FCAE10_0, v00FCB390_0;
+E_00F91BA0 .event edge, v00FCB1D8_0, v00FCAF70_0;
+E_00F91BE0 .event edge, v00FCAFC8_0, v00FCAC58_0;
+L_00FCB020 .part v00FCB2E0_0, 0, 1;
+L_00FCB078 .concat [ 1 1 1 1], L_00FCB020, L_00FCB020, L_00FCB020, L_00FCB020;
+L_00FCC280 .part v00FCB2E0_0, 1, 1;
+L_00FCC228 .concat [ 1 1 1 1], L_00FCC280, L_00FCC280, L_00FCC280, L_00FCC280;
+L_00FCC120 .part v00FCB2E0_0, 2, 1;
+L_00FCC2D8 .concat [ 1 1 1 1], L_00FCC120, L_00FCC120, L_00FCC120, L_00FCC120;
+L_00FCC018 .part v00FCB2E0_0, 3, 1;
+L_00FCC330 .concat [ 1 1 1 1], L_00FCC018, L_00FCC018, L_00FCC018, L_00FCC018;
+    .scope S_01127990;
+T_0 ;
+    %wait E_00F91C80;
+    %load/v 8, v0112AD70_0, 4;
+    %ix/load 0, 4, 0;
+    %assign/v0 v00FCB180_0, 0, 8;
+    %load/v 8, v011295D0_0, 4;
+    %ix/load 0, 4, 0;
+    %assign/v0 v00FCB2E0_0, 0, 8;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_01127990;
+T_1 ;
+    %wait E_00F91BE0;
+    %ix/load 1, 1, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_1.0, 4;
+    %load/x1p 13, v00FCAC58_0, 3;
+    %jmp T_1.1;
+T_1.0 ;
+    %mov 13, 2, 3;
+T_1.1 ;
+    %mov 8, 13, 3; Move signal select into place
+    %mov 11, 0, 2;
+    %load/v 13, v00FCAFC8_0, 4;
+    %mov 17, 0, 1;
+    %add 8, 13, 5;
+    %ix/load 0, 5, 0;
+    %assign/v0 v00FCB230_0, 7, 8;
+    %jmp T_1;
+    .thread T_1, $push;
+    .scope S_01127990;
+T_2 ;
+    %wait E_00F91BA0;
+    %ix/load 1, 1, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_2.0, 4;
+    %load/x1p 13, v00FCAF70_0, 3;
+    %jmp T_2.1;
+T_2.0 ;
+    %mov 13, 2, 3;
+T_2.1 ;
+    %mov 8, 13, 3; Move signal select into place
+    %mov 11, 0, 2;
+    %load/v 13, v00FCB1D8_0, 4;
+    %mov 17, 0, 1;
+    %add 8, 13, 5;
+    %ix/load 0, 5, 0;
+    %assign/v0 v00FCAE68_0, 7, 8;
+    %jmp T_2;
+    .thread T_2, $push;
+    .scope S_01127990;
+T_3 ;
+    %wait E_00F91C80;
+    %load/v 8, v00FCAC58_0, 1; Select 1 out of 4 bits
+    %load/v 9, v00FCB230_0, 5;
+    %ix/load 0, 6, 0;
+    %assign/v0 v00FCB390_0, 0, 8;
+    %load/v 8, v00FCAF70_0, 1; Select 1 out of 4 bits
+    %load/v 9, v00FCAE68_0, 5;
+    %ix/load 0, 6, 0;
+    %assign/v0 v00FCAE10_0, 0, 8;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_01127990;
+T_4 ;
+    %wait E_00F919E0;
+    %ix/load 1, 2, 0;
+    %mov 4, 0, 1;
+    %jmp/1 T_4.0, 4;
+    %load/x1p 14, v00FCB390_0, 4;
+    %jmp T_4.1;
+T_4.0 ;
+    %mov 14, 2, 4;
+T_4.1 ;
+    %mov 8, 14, 4; Move signal select into place
+    %mov 12, 0, 2;
+    %load/v 14, v00FCAE10_0, 6;
+    %add 8, 14, 6;
+    %ix/load 0, 6, 0;
+    %assign/v0 v00FCB288_0, 8, 8;
+    %jmp T_4;
+    .thread T_4, $push;
+    .scope S_01127990;
+T_5 ;
+    %wait E_00F91C80;
+    %load/v 8, v00FCB390_0, 2; Select 2 out of 6 bits
+    %load/v 10, v00FCB288_0, 6;
+    %ix/load 0, 8, 0;
+    %assign/v0 v011297B0_0, 0, 8;
+    %jmp T_5;
+    .thread T_5;
+    .scope S_01126EF0;
+T_6 ;
+    %vpi_call 2 43 "$dumpfile", "lab2.vcd";
+    %vpi_call 2 44 "$dumpvars", 1'sb0, S_01126EF0;
+    %end;
+    .thread T_6;
+    .scope S_01126EF0;
+T_7 ;
+    %set/v v00FCB338_0, 1, 1;
+    %end;
+    .thread T_7;
+    .scope S_01126EF0;
+T_8 ;
+    %delay 5, 0;
+    %load/v 8, v00FCB338_0, 1;
+    %inv 8, 1;
+    %ix/load 0, 1, 0;
+    %assign/v0 v00FCB338_0, 0, 8;
+    %jmp T_8;
+    .thread T_8;
+    .scope S_01126EF0;
+T_9 ;
+    %wait E_00F91C80;
+    %load/v 8, v00FCB128_0, 4;
+    %mov 12, 0, 4;
+    %load/v 16, v00FCAD08_0, 4;
+    %mov 20, 0, 4;
+    %mul 8, 16, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v00FCAEC0_0, 20, 8;
+    %jmp T_9;
+    .thread T_9;
+    .scope S_01126EF0;
+T_10 ;
+    %delay 9, 0;
+    %set/v v00FCAF18_0, 0, 32;
+T_10.0 ;
+    %load/v 8, v00FCAF18_0, 32;
+   %cmpi/s 8, 256, 32;
+    %jmp/0xz T_10.1, 5;
+    %load/v 8, v00FCAF18_0, 32;
+    %ix/load 0, 4, 0;
+    %assign/v0 v00FCAD08_0, 0, 8;
+    %ix/load 0, 4, 0;
+    %assign/v0 v00FCB128_0, 0, 12;
+    %delay 10, 0;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v00FCAF18_0, 32;
+    %set/v v00FCAF18_0, 8, 32;
+    %jmp T_10.0;
+T_10.1 ;
+    %delay 21, 0;
+    %vpi_call 2 65 "$finish";
+    %end;
+    .thread T_10;
+    .scope S_01126EF0;
+T_11 ;
+    %wait E_00F91C80;
+    %delay 1, 0;
+    %load/v 8, v00FCAEC0_0, 8;
+    %load/v 16, v00FCB0D0_0, 8;
+    %cmp/u 8, 16, 8;
+    %inv 4, 1;
+    %mov 8, 4, 1;
+    %movi 9, 2, 32;
+    %load/v 41, v00FCAF18_0, 32;
+    %cmp/s 9, 41, 32;
+    %or 5, 4, 1;
+    %mov 9, 5, 1;
+    %and 8, 9, 1;
+    %jmp/0xz  T_11.0, 8;
+    %load/v 8, v00FCAF18_0, 32;
+    %mov 40, 39, 1;
+    %subi 8, 2, 33;
+    %movi 41, 16, 33;
+    %div/s 8, 41, 33;
+    %set/v v00FCACB0_0, 8, 4;
+    %load/v 8, v00FCAF18_0, 32;
+    %mov 40, 39, 1;
+    %subi 8, 2, 33;
+    %movi 41, 16, 33;
+    %mod/s 8, 41, 33;
+    %set/v v00FCAD60_0, 8, 4;
+    %vpi_call 2 74 "$display", "Product is wrong when A=%b, B=%b.", v00FCACB0_0, v00FCAD60_0;
+    %vpi_call 2 75 "$display", "P_ref: %b.", v00FCAEC0_0;
+    %vpi_call 2 76 "$display", "P    : %b.", v00FCB0D0_0;
+    %delay 9, 0;
+    %vpi_call 2 77 "$finish";
+T_11.0 ;
+    %jmp T_11;
+    .thread T_11;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "lab2.v";
